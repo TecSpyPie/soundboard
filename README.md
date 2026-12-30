@@ -38,3 +38,11 @@ This makes a single `Soundboard.exe` you can run without Python installed.
 - The app stores the **path** of each sound. If you move or rename a file, its pad
   shows "(file missing)". Right-click the pad and remove it, then add the file again.
 - Supported formats are whatever pygame's audio mixer reads: WAV, MP3 and OGG.
+
+## Build the Windows bundle without Windows (Linux)
+
+`scripts/build_windows_bundle.sh` makes `dist/Soundboard/`: a folder with
+`Soundboard.exe`, a bundled Python 3.12 runtime, Tk and pygame. Run it on Linux with
+MinGW installed (`sudo apt install p7zip-full zstd unzip zip gcc-mingw-w64-x86-64`).
+Keep the whole folder together when you move it. `Soundboard.exe` is a small launcher
+(`windows-launcher/launcher.c`) that starts the bundled `pythonw.exe` on `soundboard.py`.
